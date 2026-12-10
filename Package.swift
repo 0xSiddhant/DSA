@@ -37,7 +37,8 @@ let package = Package(
                 FileManager.default.fileExists(atPath: packageRoot.appendingPathComponent($0).path)
             },
             sources: ["DSA.swift"] + swiftFolders,
-            resources: resourceFolders.map { .copy($0) }
+            resources: resourceFolders.map { .copy($0) },
+            swiftSettings: [.define("DSA_PACKAGE")]
         )
     ],
     swiftLanguageModes: [.v6]
