@@ -24,6 +24,10 @@ func containsSwift(_ folder: String) -> Bool {
     let files = FileManager.default.enumerator(atPath: url.path)?.allObjects as? [String] ?? []
     return files.contains { $0.hasSuffix(".swift") }
 }
+// Loose .swift files at the repo root (DSA.swift, HelperFunction.swift, ...) are compiled too.
+let rootSwiftFiles: [String] = ((try? FileManager.default.contentsOfDirectory(atPath: packageRoot.path)) ?? [])
+    .filter { $0.hasSuffix(".swift") && $0 != "Package.swift" }
+    .sorted()
 let swiftFolders = topicFolders.filter(containsSwift)
 let resourceFolders = topicFolders.filter { !swiftFolders.contains($0) }
 
@@ -33,10 +37,10 @@ let package = Package(
         .executableTarget(
             name: "DSA",
             path: ".",
-            exclude: ["README.md"] + ignoredFolders.filter {
+            exclude: ["README.md", "run.sh"] + ignoredFolders.filter {
                 FileManager.default.fileExists(atPath: packageRoot.appendingPathComponent($0).path)
             },
-            sources: ["DSA.swift"] + swiftFolders,
+            sources: rootSwiftFiles + swiftFolders,
             resources: resourceFolders.map { .copy($0) },
             swiftSettings: [.define("DSA_PACKAGE")]
         )

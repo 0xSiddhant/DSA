@@ -58,6 +58,9 @@ mkdir -p /tmp/out && g++ -std=c++17 Graph/kruskal_using_DSU.cpp -o /tmp/out/krus
 # Run a standalone file as a script
 swift Folder/file.swift
 
+# Files that use shared helpers (HelperFunction.swift): run through the helper script
+./run.sh Folder/file.swift
+
 # Or compile first
 mkdir -p /tmp/out && swiftc Folder/file.swift -o /tmp/out/app && /tmp/out/app
 
