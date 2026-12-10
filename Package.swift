@@ -4,7 +4,7 @@ import Foundation
 import PackageDescription
 
 // Every root-level folder (except hidden/build ones) is bundled automatically.
-// SwiftPM can't compile the .java/.cpp files, so they're carried as plain resources.
+// SwiftPM can't compile the .java/.cpp files, so those folders are carried as plain resources.
 let packageRoot = URL(fileURLWithPath: #filePath).deletingLastPathComponent()
 let ignoredFolders: Set<String> = ["Sources", "Tests", "Packages", "DerivedData"]
 
@@ -18,6 +18,15 @@ let topicFolders: [String] = (try? FileManager.default.contentsOfDirectory(
     .filter { !ignoredFolders.contains($0) }
     .sorted() ?? []
 
+// Folders that contain Swift files are compiled into the target; the rest are bundled.
+func containsSwift(_ folder: String) -> Bool {
+    let url = packageRoot.appendingPathComponent(folder)
+    let files = FileManager.default.enumerator(atPath: url.path)?.allObjects as? [String] ?? []
+    return files.contains { $0.hasSuffix(".swift") }
+}
+let swiftFolders = topicFolders.filter(containsSwift)
+let resourceFolders = topicFolders.filter { !swiftFolders.contains($0) }
+
 let package = Package(
     name: "DSA",
     targets: [
@@ -27,8 +36,8 @@ let package = Package(
             exclude: ["README.md"] + ignoredFolders.filter {
                 FileManager.default.fileExists(atPath: packageRoot.appendingPathComponent($0).path)
             },
-            sources: ["DSA.swift"],
-            resources: topicFolders.map { .copy($0) }
+            sources: ["DSA.swift"] + swiftFolders,
+            resources: resourceFolders.map { .copy($0) }
         )
     ],
     swiftLanguageModes: [.v6]

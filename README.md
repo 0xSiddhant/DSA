@@ -4,8 +4,9 @@ Data Structures & Algorithms practice problems, written in Java, C++ and Swift.
 
 The repo is also a Swift package (`Package.swift`) so the whole tree opens in Xcode
 (`xed .`). Every root-level folder is picked up automatically as a resource of the
-`DSA` target, so a new topic folder needs no manifest change. The solution files
-(`.java`, `.cpp` and `.swift`) inside those folders are bundled, not compiled by the package.
+`DSA` target, so a new topic folder needs no manifest change. Folders that contain `.swift` files
+are compiled into the `DSA` target (call your functions from `DSA.swift`); folders with only
+`.java`/`.cpp` files are bundled as resources, not compiled.
 
 ## Topics
 
@@ -30,16 +31,43 @@ The repo is also a Swift package (`Package.swift`) so the whole tree opens in Xc
 
 ## Running a solution
 
+Run these from the repo root. Quote folder names that contain spaces (e.g. `"Stack & Queue"`).
+
+### Java
+
 ```sh
-# Java
-javac Folder/File.java && java -cp Folder File
+# Single file with a main method (no package line)
+java Search/BinarySearch.java
 
-# Swift
-swiftc Folder/file.swift -o /tmp/out && /tmp/out
+# Folder with several files (e.g. Graph/Runner.java uses Graph.java)
+mkdir -p /tmp/out && javac -d /tmp/out Graph/*.java && java -cp /tmp/out Runner
 
-# C++
-g++ -std=c++17 Folder/file.cpp -o /tmp/out && /tmp/out
+# File with a `package` line: run it by its full name
+javac -d /tmp/out SegmentTree/*.java && java -cp /tmp/out com.ds.segmentTree.Runner
 ```
+
+### C++
+
+```sh
+mkdir -p /tmp/out && g++ -std=c++17 Graph/kruskal_using_DSU.cpp -o /tmp/out/kruskal && /tmp/out/kruskal
+```
+
+### Swift
+
+```sh
+# Run a standalone file as a script
+swift Folder/file.swift
+
+# Or compile first
+mkdir -p /tmp/out && swiftc Folder/file.swift -o /tmp/out/app && /tmp/out/app
+
+# Or run through the package (calls whatever DSA.swift's main() does)
+swift run DSA
+```
+
+Note: `swift file.swift` only prints something if the file has top-level code (like a bare
+`print(...)`), but top-level code isn't allowed inside the package. Files in the package, such as
+`Sorting/MergeSort.swift`, are called from `DSA.swift` and run with `swift run DSA`.
 
 ## Building the package
 
