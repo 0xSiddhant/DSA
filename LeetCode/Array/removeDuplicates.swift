@@ -30,10 +30,16 @@ func removeDuplicates(_ nums: inout [Int]) -> Int {
     return i+1
 }
 
-var arr = [-2, 2, 4, 4, 4, 4, 5, 5]
-print(removeDuplicates(&arr))
-print(arr)
+func removeDuplicatesDemo() {
+    var arr = [-2, 2, 4, 4, 4, 4, 5, 5]
+    print(removeDuplicates(&arr))
+    print(arr)
 
-arr = [0, 0, 3, 3, 5, 6]
-print(removeDuplicates(&arr))
-print(arr)
+    arr = [0, 0, 3, 3, 5, 6]
+    print(removeDuplicates(&arr))
+    print(arr)
+}
+
+#if !DSA_PACKAGE
+let _: Void = removeDuplicatesDemo()
+#endif

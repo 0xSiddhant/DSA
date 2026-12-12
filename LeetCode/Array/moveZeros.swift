@@ -56,9 +56,15 @@ func moveZeroes(_ nums: inout [Int]) {
     }
 }
 
-var arr1 = [0, 1, 0, 3, 12]
-moveZeroes(&arr1)
-print(arr1)
-arr1 = [0]
-moveZeroes(&arr1)
-print(arr1)
+func moveZeroesDemo() {
+    var arr = [0, 1, 0, 3, 12]
+    moveZeroes(&arr)
+    print(arr)
+    arr = [0]
+    moveZeroes(&arr)
+    print(arr)
+}
+
+#if !DSA_PACKAGE
+let _: Void = moveZeroesDemo()
+#endif

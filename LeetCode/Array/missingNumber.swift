@@ -22,4 +22,10 @@ func missingNumber(_ nums: [Int]) -> Int {
     return totalEle - sum
 }
 
-print(missingNumber([0, 2, 3, 1, 4]))
+func missingNumberDemo() {
+    print(missingNumber([0, 2, 3, 1, 4]))
+}
+
+#if !DSA_PACKAGE
+let _: Void = missingNumberDemo()
+#endif
