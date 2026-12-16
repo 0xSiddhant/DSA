@@ -13,5 +13,6 @@ struct DSA {
         rotateRightDemo()
         twoSumDemo()
         threeSumDemo()
+        longestConsecutiveDemo()
     }
 }

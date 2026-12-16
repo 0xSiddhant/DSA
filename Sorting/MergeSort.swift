@@ -38,7 +38,7 @@ private func divide(arr: inout [Int], start: Int, end: Int) {
 }
 
 private func conquer(arr: inout [Int], start: Int, mid: Int, end: Int) {
-    var temp: [Int] = [];
+    var temp: [Int] = []; // (mid - low) + (high - mid + 1) = high - low + 1
     var left = start
     var right = mid + 1
     
