@@ -15,5 +15,7 @@ struct DSA {
         threeSumDemo()
         longestConsecutiveDemo()
         aggressiveCowsDemo()
+        search2D1Demo()
+        search2D2Demo()
     }
 }
