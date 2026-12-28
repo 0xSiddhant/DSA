@@ -12,6 +12,9 @@ public class nQueenProblem {
 		solveNQueen(board,0,size);
 	}
 
+	// Time: O(n!) upper bound (row 0 has n choices, row 1 at most n-1 safe ones, ...; pruning makes it much smaller),
+	// and each isSafe check costs O(n), so a loose bound is O(n * n!)
+	// Space: O(n^2) for the board + O(n) recursion stack
 	private static boolean solveNQueen(int[][] board, int i, int n) {
 		//Base Case
 		if(i == n) {
@@ -51,7 +54,7 @@ public class nQueenProblem {
 	}
 
 	private static boolean isSafe(int[][] board, int i, int j, int n) {
-		//You can check for col
+        //You can check for col - top
 		for(int row = 0;row<=i;row++) {
 			if(board[row][j] == 1)
 				return false;
@@ -75,6 +78,8 @@ public class nQueenProblem {
 			x--;
 			y++;
 		}
+        // We don't check below: we place queens row by row, so nothing exists below the current row yet
+
 		// The position is now safe, col and diagonals
 		return true;
 	}
